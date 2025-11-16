@@ -1,0 +1,75 @@
+<div>
+    <form (ngSubmit)="handleEditUserInfo()" [formGroup] = "editUserInfoForm">
+        <h3>Edit Your Info</h3>
+        <hr>
+        @if(responseErrorMessage != ""){
+            <p class="alert alert-danger text-center">{{responseErrorMessage}}</p>
+        }
+
+        <label class="mt-4" for="name">name <span class="text-danger">*</span></label>
+        <input formControlName="name" class="form-control" type="text" id="name">
+        @if(editUserInfoForm.get('name')?.touched){
+        <div>
+              
+        @if(editUserInfoForm.get('name')?.getError('required')){
+            <p class="text-small mt-0 text-danger">user name is required</p>
+        }
+        @else if (editUserInfoForm.get('name')?.getError('minlength')) {
+            <p class="text-small mt-0 text-danger">user name min length is 3 chars</p>
+        }
+        @else if (editUserInfoForm.get('name')?.getError('minlength')) {
+            <p class="text-small mt-0 text-danger">user name max length is 20 chars</p>
+        }
+       
+        </div>
+        }
+        
+        <label class="mt-4" for="email">email <span class="text-danger">*</span></label>
+        <input formControlName="email" class="form-control" type="email" id="email">
+        @let emailControl=editUserInfoForm.get('email');
+        @if(emailControl?.touched){
+        <div>
+              
+        @if(emailControl?.getError('required')){
+            <p class="text-small mt-0 text-danger">email is required</p>
+        }
+        @else if (emailControl?.getError('email')) {
+            <p class="text-small mt-0 text-danger">please enter valid email</p>
+        }
+      
+        </div>
+        }
+
+
+
+        <label class="mt-4" for="phone">phone <span class="text-danger">*</span></label>
+        <input formControlName="phone" class="form-control" type="tel" id="phone">
+
+        
+        @let phoneControl=editUserInfoForm.get('phone');
+        @if(phoneControl?.touched){
+        <div>
+              
+        @if(phoneControl?.getError('required')){
+            <p class="text-small mt-0 text-danger">phone is required</p>
+        }
+        @else if (phoneControl?.getError('pattern')) {
+            <p class="text-small mt-0 text-danger">please enter valid phone</p>
+        }
+      
+        </div>
+        }
+
+
+
+        <button [disabled]="editUserInfoForm.invalid || isLoading" class="btn btn-info text-ligth mt-4 w-100 rounded-pill">
+            @if( isLoading==false){
+                <span>Edit your Info</span>
+            }
+            @else {
+                   <span class="fa-solid fa-spinner fa-spin"></span>
+            }
+         
+        </button>
+    </form>
+</div>

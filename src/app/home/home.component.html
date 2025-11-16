@@ -1,0 +1,14 @@
+ <app-categories-slider></app-categories-slider>
+ 
+ <div class="row row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 border-0">
+    @for(product of productsList.slice(0,15);track product._id)
+    {
+        <div class="col border-0">
+            
+            <app-product [product]="product"></app-product>
+        </div>
+    }
+    
+
+</div>
+

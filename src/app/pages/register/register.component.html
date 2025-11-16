@@ -1,0 +1,107 @@
+<div class="w-75 mx-auto">
+    <form (ngSubmit)="handleSignUp()" [formGroup] = "registerFormObj">
+
+        @if(responseErrorMessage != ""){
+            <p class="alert alert-danger text-center">{{responseErrorMessage}}</p>
+        }
+
+        <label class="mt-4" for="name">name <span class="text-danger">*</span></label>
+        <input formControlName="name" class="form-control" type="text" id="name">
+        @if(registerFormObj.get('name')?.touched){
+        <div>
+              
+        @if(registerFormObj.get('name')?.getError('required')){
+            <p class="text-small mt-0 text-danger">user name is required</p>
+        }
+        @else if (registerFormObj.get('name')?.getError('minlength')) {
+            <p class="text-small mt-0 text-danger">user name min length is 3 chars</p>
+        }
+        @else if (registerFormObj.get('name')?.getError('minlength')) {
+            <p class="text-small mt-0 text-danger">user name max length is 20 chars</p>
+        }
+       
+        </div>
+        }
+        
+        <label class="mt-4" for="email">email <span class="text-danger">*</span></label>
+        <input formControlName="email" class="form-control" type="email" id="email">
+        @let emailControl=registerFormObj.get('email');
+        @if(emailControl?.touched){
+        <div>
+              
+        @if(emailControl?.getError('required')){
+            <p class="text-small mt-0 text-danger">email is required</p>
+        }
+        @else if (emailControl?.getError('email')) {
+            <p class="text-small mt-0 text-danger">please enter valid email</p>
+        }
+      
+        </div>
+        }
+
+        <label class="mt-4" for="password">password <span class="text-danger">*</span></label>
+        <input formControlName="password" class="form-control" type="password" id="password">
+
+
+        @let passwordControl=registerFormObj.get('password');
+        @if(passwordControl?.touched){
+        <div>
+              
+        @if(passwordControl?.getError('required')){
+            <p class="text-small mt-0 text-danger">password is required</p>
+        }
+        @else if (passwordControl?.getError('pattern')) {
+            <p class="text-small mt-0 text-danger">please enter valid password (start with capital letter followed by small letter followed by at least 3 characters )</p>
+        }
+      
+        </div>
+        }
+
+        <label class="mt-4" for="rePassword">repassword <span class="text-danger">*</span></label>
+        <input formControlName="rePassword" class="form-control" type="password" id="rePassword">
+
+        @let rePasswordControl=registerFormObj.get('rePassword');
+        @if(rePasswordControl?.dirty && passwordControl?.dirty){
+        <div>
+              
+        @if(registerFormObj.getError("passwordMisMatch")){
+            <p class="text-small mt-0 text-danger">password doesn't match confirm password </p>
+        }
+       
+      
+        </div>
+        }
+
+
+
+        <label class="mt-4" for="phone">phone <span class="text-danger">*</span></label>
+        <input formControlName="phone" class="form-control" type="tel" id="phone">
+
+        
+        @let phoneControl=registerFormObj.get('phone');
+        @if(phoneControl?.touched){
+        <div>
+              
+        @if(phoneControl?.getError('required')){
+            <p class="text-small mt-0 text-danger">phone is required</p>
+        }
+        @else if (phoneControl?.getError('pattern')) {
+            <p class="text-small mt-0 text-danger">please enter valid phone</p>
+        }
+      
+        </div>
+        }
+
+
+
+        <button [disabled]="registerFormObj.invalid || isLoading" class="btn btn-info text-ligth mt-4">
+            @if( isLoading==false){
+                <span>Register</span>
+            }
+            @else {
+                   <span class="fa-solid fa-spinner fa-spin"></span>
+            }
+         
+        </button>
+    </form>
+</div>

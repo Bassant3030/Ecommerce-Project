@@ -1,0 +1,29 @@
+<h3 class="my-3">Popular Categories Now:</h3>
+
+<div id="categoriesCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    @for (group of getCategoryGroups(); track $index; let i = $index) {
+      <div class="carousel-item" [class.active]="i === 0">
+        <div class="row">
+          @for (category of group; track category._id) {
+            <div class="col-3 text-center">
+              <img style="height: 200px; object-fit: cover;" class="w-100 rounded" [src]="category.image" [alt]="category.name">
+              <p class="mt-2 fw-bold">{{category.name}}</p>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+  
+  @if (categoriesList.length > 4) {
+    <button class="carousel-control-prev" type="button" data-bs-target="#categoriesCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#categoriesCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  }
+</div>

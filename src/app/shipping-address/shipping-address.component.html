@@ -1,0 +1,15 @@
+<div class="w-75 mx-auto">
+    <h3>Enter Your Address Details</h3>
+    <form [formGroup]="shippingAddressForm" (ngSubmit)="onlinePayment()"> 
+        <label class="mt-2">details</label>
+        <input type="text" class="form-control" formControlName="details" />
+
+        <label class="mt-2">phone</label>
+        <input type="text" class="form-control" formControlName="phone" />
+
+        <label class="mt-2">city</label>
+        <input type="text" class="form-control" formControlName="city" />
+
+        <button class="btn bg-main text-white mt-3">send</button>
+    </form>
+</div> 

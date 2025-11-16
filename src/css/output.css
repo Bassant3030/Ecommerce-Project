@@ -1,0 +1,16 @@
+/*! tailwindcss v4.1.14 | MIT License | https://tailwindcss.com */
+.collapse {
+  visibility: collapse;
+}
+.static {
+  position: static;
+}
+.container {
+  width: 100%;
+}
+.ms-auto {
+  margin-inline-start: auto;
+}
+.me-auto {
+  margin-inline-end: auto;
+}

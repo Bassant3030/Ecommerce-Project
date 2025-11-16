@@ -1,0 +1,30 @@
+<div class="w-75 mx-auto">
+    <h2>verify reset password code:</h2>
+    <p class="mt-4 text-secondary">We have sent a verification code to your email address Please enter the code below to verify your identity and proceed to reset your password</p>
+
+    <form (ngSubmit)="handelVerifyCode()" [formGroup]="verifyCodeForm">
+        @if(responseErrorMessage != ""){
+            <p class="alert alert-danger text-center">{{responseErrorMessage}}</p>
+        }
+
+        <label class="mt-4" for="verifyCode">verify code <span class="text-danger">*</span></label>
+        <input formControlName="resetCode" class="form-control" type="text" id="verifyCode">
+        @let resetCodeControl=verifyCodeForm.get('resetCode');
+        @if(resetCodeControl?.touched){
+        <div>
+            @if(resetCodeControl?.getError('required')){
+                <p class="text-small mt-0 text-danger">reset code is required</p> 
+            }
+        </div>
+        }
+
+        <button [disabled]="verifyCodeForm.invalid || isLoading" class="btn btn-info text-ligth mt-4">
+            @if(isLoading==false){
+                <span>send</span>
+            }
+            @else {
+                <span class="fa-solid fa-spinner fa-spin"></span>
+            }
+        </button>
+    </form>
+</div>
